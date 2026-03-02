@@ -27,7 +27,7 @@ struct ItemDetailView: View {
                                 .aspectRatio(contentMode: .fit)
                                 .frame(maxHeight: 300)
                         case .failure:
-                            Image(systemName: "pencil")
+                            Image(systemName: "bag")
                                 .font(.system(size: 60))
                                 .foregroundStyle(.gray)
                                 .frame(height: 250)
@@ -99,42 +99,54 @@ struct ItemDetailView: View {
                         .padding(.horizontal)
                     }
 
-                    // Features
+                    // Details
                     VStack(alignment: .leading, spacing: 12) {
-                        Text("Features")
+                        Text("Details")
                             .font(.custom("OpenSans-SemiBold", size: 17))
 
-                        if let tipRetractable = item.tipRetractable {
-                            FeatureRow(label: "Tip Retractable", value: tipRetractable)
+                        if let category = item.category {
+                            FeatureRow(label: "Category", value: category)
                         }
 
-                        if let eraserAttached = item.eraserAttached {
-                            FeatureRow(label: "Eraser Attached", value: eraserAttached)
+                        if let size = item.size {
+                            FeatureRow(label: "Size", value: size)
+                        }
+
+                        if let color = item.color {
+                            FeatureRow(label: "Color", value: color)
+                        }
+
+                        if let limitedEdition = item.limitedEdition {
+                            FeatureRow(label: "Limited Edition", value: limitedEdition)
+                        }
+
+                        if let influencer = item.influencer {
+                            FeatureRow(label: "Influencer", value: influencer.name)
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal)
 
                     // External Links
-                    if item.jetpensUrl != nil || item.blickUrl != nil {
+                    if item.shopUrl != nil || item.officialUrl != nil {
                         VStack(alignment: .leading, spacing: 12) {
-                            Text("Where to Buy")
+                            Text("Links")
                                 .font(.custom("OpenSans-SemiBold", size: 17))
 
-                            if let jetpensUrl = item.jetpensUrl, let url = URL(string: jetpensUrl) {
+                            if let shopUrl = item.shopUrl, let url = URL(string: shopUrl) {
                                 Link(destination: url) {
                                     HStack {
-                                        Text("JetPens")
+                                        Text("Shop")
                                         Spacer()
                                         Image(systemName: "arrow.up.right.square")
                                     }
                                 }
                             }
 
-                            if let blickUrl = item.blickUrl, let url = URL(string: blickUrl) {
+                            if let officialUrl = item.officialUrl, let url = URL(string: officialUrl) {
                                 Link(destination: url) {
                                     HStack {
-                                        Text("Blick Art Materials")
+                                        Text("Official")
                                         Spacer()
                                         Image(systemName: "arrow.up.right.square")
                                     }
@@ -173,7 +185,7 @@ struct ItemDetailView: View {
                         VStack(alignment: .leading, spacing: 8) {
                             Text("Owners")
                                 .font(.custom("OpenSans-SemiBold", size: 17))
-                            Text("\(ownersCount) people own this pencil")
+                            Text("\(ownersCount) people own this item")
                                 .font(.custom("OpenSans-Regular", size: 15))
                                 .foregroundStyle(.secondary)
                         }

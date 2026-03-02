@@ -34,14 +34,14 @@ struct ItemsListView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .principal) {
-                    Text("Pencils")
+                    Text("Merch")
                         .font(.custom("OpenSans-Bold", size: 20))
                 }
             }
             .navigationDestination(for: Item.self) { item in
                 ItemDetailView(itemId: item.id, itemsViewModel: viewModel)
             }
-            .searchable(text: $viewModel.searchText, prompt: "Search pencils")
+            .searchable(text: $viewModel.searchText, prompt: "Search merch")
             .onSubmit(of: .search) {
                 Task {
                     await viewModel.search()
@@ -55,9 +55,9 @@ struct ItemsListView: View {
                     ProgressView("Loading...")
                 } else if viewModel.items.isEmpty && !viewModel.isLoading {
                     ContentUnavailableView(
-                        "No Pencils",
-                        systemImage: "pencil.slash",
-                        description: Text("No mechanical pencils found")
+                        "No Items",
+                        systemImage: "bag.slash",
+                        description: Text("No merch items found")
                     )
                 }
             }
@@ -94,7 +94,7 @@ struct ItemRowView: View {
                         .aspectRatio(contentMode: .fit)
                         .frame(width: 60, height: 60)
                 case .failure:
-                    Image(systemName: "pencil")
+                    Image(systemName: "bag")
                         .font(.title2)
                         .foregroundStyle(.gray)
                         .frame(width: 60, height: 60)

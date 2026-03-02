@@ -17,14 +17,14 @@ struct LoginView: View {
                 Spacer()
 
                 VStack(spacing: 8) {
-                    Image(systemName: "pencil.circle.fill")
+                    Image(systemName: "bag.circle.fill")
                         .font(.system(size: 80))
                         .foregroundStyle(Color(red: 0.5, green: 0.3, blue: 0.6))
 
-                    Text("Mechanical Pencils")
+                    Text("Merch Collector")
                         .font(.custom("OpenSans-Bold", size: 28))
 
-                    Text("Track your collection")
+                    Text("Track your merch collection")
                         .font(.custom("OpenSans-Regular", size: 15))
                         .foregroundStyle(.secondary)
                 }

@@ -22,7 +22,7 @@ struct GroupDetailView: View {
                     } else {
                         ContentUnavailableView(
                             "No Items",
-                            systemImage: "pencil.slash",
+                            systemImage: "bag.slash",
                             description: Text("This group has no items")
                         )
                     }
@@ -60,7 +60,7 @@ struct GroupItemRow: View {
                         .aspectRatio(contentMode: .fit)
                         .frame(width: 50, height: 50)
                 case .failure:
-                    Image(systemName: "pencil")
+                    Image(systemName: "bag")
                         .font(.title3)
                         .foregroundStyle(.gray)
                         .frame(width: 50, height: 50)

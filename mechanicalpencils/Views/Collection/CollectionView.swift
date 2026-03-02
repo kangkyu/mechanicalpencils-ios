@@ -70,7 +70,7 @@ struct CollectionItemRow: View {
                         .aspectRatio(contentMode: .fit)
                         .frame(width: 50, height: 50)
                 case .failure:
-                    Image(systemName: "pencil")
+                    Image(systemName: "bag")
                         .font(.title3)
                         .foregroundStyle(.gray)
                         .frame(width: 50, height: 50)

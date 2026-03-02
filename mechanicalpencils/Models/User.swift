@@ -31,12 +31,13 @@ struct UserProfileItem: Codable, Identifiable {
     let title: String
     let maker: String?
     let modelNumber: String?
+    let influencer: String?
     let imageUrl: String?
     let hasProof: Bool
     let proofUrl: String?
 
     enum CodingKeys: String, CodingKey {
-        case id, title, maker
+        case id, title, maker, influencer
         case modelNumber = "model_number"
         case imageUrl = "image_url"
         case hasProof = "has_proof"

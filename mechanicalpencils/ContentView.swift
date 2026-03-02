@@ -27,7 +27,7 @@ struct MainTabView: View {
         TabView {
             ItemsListView()
                 .tabItem {
-                    Label("Browse", systemImage: "pencil.and.list.clipboard")
+                    Label("Browse", systemImage: "bag")
                 }
 
             GroupsListView()

@@ -29,7 +29,7 @@ struct ProofUploadView: View {
                                 .aspectRatio(contentMode: .fit)
                                 .frame(width: 60, height: 60)
                         default:
-                            Image(systemName: "pencil")
+                            Image(systemName: "bag")
                                 .font(.title2)
                                 .foregroundStyle(.gray)
                                 .frame(width: 60, height: 60)

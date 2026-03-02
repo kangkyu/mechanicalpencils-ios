@@ -10,11 +10,12 @@ struct Item: Codable, Identifiable, Hashable {
     let title: String
     let maker: String?
     let modelNumber: String?
+    let influencer: String?
     let imageUrl: String?
     let owned: Bool
 
     enum CodingKeys: String, CodingKey {
-        case id, title, maker, owned
+        case id, title, maker, influencer, owned
         case modelNumber = "model_number"
         case imageUrl = "image_url"
     }
@@ -26,10 +27,13 @@ struct ItemDetail: Codable, Identifiable {
     let description: String?
     let maker: Maker?
     let modelNumber: String?
-    let tipRetractable: String?
-    let eraserAttached: String?
-    let jetpensUrl: String?
-    let blickUrl: String?
+    let category: String?
+    let size: String?
+    let color: String?
+    let limitedEdition: String?
+    let shopUrl: String?
+    let officialUrl: String?
+    let influencer: ItemInfluencer?
     let imageUrl: String?
     let thumbnailUrl: String?
     let owned: Bool
@@ -41,12 +45,11 @@ struct ItemDetail: Codable, Identifiable {
     let updatedAt: String?
 
     enum CodingKeys: String, CodingKey {
-        case id, title, description, maker, owned, proofs
+        case id, title, description, maker, owned, proofs, category, size, color, influencer
         case modelNumber = "model_number"
-        case tipRetractable = "tip_retractable"
-        case eraserAttached = "eraser_attached"
-        case jetpensUrl = "jetpens_url"
-        case blickUrl = "blick_url"
+        case limitedEdition = "limited_edition"
+        case shopUrl = "shop_url"
+        case officialUrl = "official_url"
         case imageUrl = "image_url"
         case thumbnailUrl = "thumbnail_url"
         case hasProof = "has_proof"
@@ -55,6 +58,13 @@ struct ItemDetail: Codable, Identifiable {
         case createdAt = "created_at"
         case updatedAt = "updated_at"
     }
+}
+
+struct ItemInfluencer: Codable {
+    let id: Int
+    let name: String
+    let platform: String?
+    let handle: String?
 }
 
 struct ItemProof: Codable, Identifiable, Hashable {
