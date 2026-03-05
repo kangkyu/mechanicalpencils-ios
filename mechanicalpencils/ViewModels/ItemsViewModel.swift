@@ -91,6 +91,7 @@ class ItemsViewModel: ObservableObject {
                     title: response.item.title,
                     maker: response.item.maker?.title,
                     modelNumber: response.item.modelNumber,
+                    influencers: response.item.influencers.map(\.name),
                     imageUrl: response.item.thumbnailUrl,
                     owned: response.item.owned
                 )
@@ -113,6 +114,7 @@ class ItemsViewModel: ObservableObject {
                     title: response.item.title,
                     maker: response.item.maker?.title,
                     modelNumber: response.item.modelNumber,
+                    influencers: response.item.influencers.map(\.name),
                     imageUrl: response.item.thumbnailUrl,
                     owned: response.item.owned
                 )

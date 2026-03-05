@@ -10,7 +10,7 @@ struct CollectionItem: Codable, Identifiable {
     let title: String
     let maker: String?
     let modelNumber: String?
-    let influencer: String?
+    let influencers: [String]
     let imageUrl: String?
     let ownershipId: Int?
     let hasProof: Bool
@@ -18,7 +18,7 @@ struct CollectionItem: Codable, Identifiable {
     let ownedAt: String?
 
     enum CodingKeys: String, CodingKey {
-        case id, title, maker, influencer
+        case id, title, maker, influencers
         case modelNumber = "model_number"
         case imageUrl = "image_url"
         case ownershipId = "ownership_id"

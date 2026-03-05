@@ -120,8 +120,18 @@ struct ItemDetailView: View {
                             FeatureRow(label: "Limited Edition", value: limitedEdition)
                         }
 
-                        if let influencer = item.influencer {
-                            FeatureRow(label: "Influencer", value: influencer.name)
+                        ForEach(item.influencers) { influencer in
+                            NavigationLink(destination: InfluencerDetailView(influencerId: influencer.id)) {
+                                HStack {
+                                    Text("Influencer")
+                                        .font(.custom("OpenSans-Regular", size: 15))
+                                        .foregroundStyle(.secondary)
+                                    Spacer()
+                                    Text(influencer.name)
+                                        .font(.custom("OpenSans-Regular", size: 15))
+                                        .foregroundStyle(.blue)
+                                }
+                            }
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)

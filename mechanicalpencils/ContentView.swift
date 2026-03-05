@@ -30,9 +30,9 @@ struct MainTabView: View {
                     Label("Browse", systemImage: "bag")
                 }
 
-            GroupsListView()
+            DiscoverView()
                 .tabItem {
-                    Label("Groups", systemImage: "folder")
+                    Label("Discover", systemImage: "sparkle.magnifyingglass")
                 }
 
             CollectionView()
