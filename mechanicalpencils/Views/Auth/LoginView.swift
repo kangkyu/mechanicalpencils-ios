@@ -21,7 +21,7 @@ struct LoginView: View {
                         .font(.system(size: 80))
                         .foregroundStyle(Color(red: 0.5, green: 0.3, blue: 0.6))
 
-                    Text("Merch Collector")
+                    Text("Mechanical Pencils Guide")
                         .font(.custom("OpenSans-Bold", size: 28))
 
                     Text("Track your merch collection")
