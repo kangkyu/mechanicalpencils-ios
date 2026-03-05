@@ -56,7 +56,7 @@ struct ItemsListView: View {
                 } else if viewModel.items.isEmpty && !viewModel.isLoading {
                     ContentUnavailableView(
                         "No Items",
-                        systemImage: "bag.slash",
+                        systemImage: "bag.badge.questionmark",
                         description: Text("No merch items found")
                     )
                 }
@@ -124,7 +124,7 @@ struct ItemRowView: View {
 
             Spacer()
 
-            if item.owned {
+            if item.owned == true {
                 Image(systemName: "checkmark.circle.fill")
                     .foregroundStyle(.green)
             }

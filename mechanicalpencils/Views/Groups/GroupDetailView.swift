@@ -22,7 +22,7 @@ struct GroupDetailView: View {
                     } else {
                         ContentUnavailableView(
                             "No Items",
-                            systemImage: "bag.slash",
+                            systemImage: "bag.badge.questionmark",
                             description: Text("This group has no items")
                         )
                     }
@@ -84,7 +84,7 @@ struct GroupItemRow: View {
 
             Spacer()
 
-            if item.owned {
+            if item.owned == true {
                 Image(systemName: "checkmark.circle.fill")
                     .foregroundStyle(.green)
             }

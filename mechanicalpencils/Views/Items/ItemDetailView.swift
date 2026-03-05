@@ -138,15 +138,15 @@ struct ItemDetailView: View {
                     .padding(.horizontal)
 
                     // External Links
-                    if item.shopUrl != nil || item.officialUrl != nil {
+                    if item.amazonUrl != nil || item.officialUrl != nil || item.jetpensUrl != nil || item.blickUrl != nil {
                         VStack(alignment: .leading, spacing: 12) {
                             Text("Links")
                                 .font(.custom("OpenSans-SemiBold", size: 17))
 
-                            if let shopUrl = item.shopUrl, let url = URL(string: shopUrl) {
+                            if let amazonUrl = item.amazonUrl, let url = URL(string: amazonUrl) {
                                 Link(destination: url) {
                                     HStack {
-                                        Text("Shop")
+                                        Text("Amazon")
                                         Spacer()
                                         Image(systemName: "arrow.up.right.square")
                                     }
@@ -157,6 +157,26 @@ struct ItemDetailView: View {
                                 Link(destination: url) {
                                     HStack {
                                         Text("Official")
+                                        Spacer()
+                                        Image(systemName: "arrow.up.right.square")
+                                    }
+                                }
+                            }
+
+                            if let jetpensUrl = item.jetpensUrl, let url = URL(string: jetpensUrl) {
+                                Link(destination: url) {
+                                    HStack {
+                                        Text("JetPens")
+                                        Spacer()
+                                        Image(systemName: "arrow.up.right.square")
+                                    }
+                                }
+                            }
+
+                            if let blickUrl = item.blickUrl, let url = URL(string: blickUrl) {
+                                Link(destination: url) {
+                                    HStack {
+                                        Text("Blick")
                                         Spacer()
                                         Image(systemName: "arrow.up.right.square")
                                     }

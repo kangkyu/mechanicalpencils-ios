@@ -88,6 +88,12 @@ struct InfluencerDetailView: View {
             } else if viewModel.isLoading {
                 ProgressView("Loading...")
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else if let errorMessage = viewModel.errorMessage {
+                ContentUnavailableView(
+                    "Error",
+                    systemImage: "exclamationmark.triangle",
+                    description: Text(errorMessage)
+                )
             }
         }
         .navigationBarTitleDisplayMode(.inline)

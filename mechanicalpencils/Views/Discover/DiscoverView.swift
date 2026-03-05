@@ -62,8 +62,9 @@ struct DiscoverView: View {
             }
         }
         .task {
-            await influencersViewModel.fetchInfluencers()
-            await groupsViewModel.fetchGroups()
+            async let influencers: () = influencersViewModel.fetchInfluencers()
+            async let groups: () = groupsViewModel.fetchGroups()
+            _ = await (influencers, groups)
         }
     }
 }
