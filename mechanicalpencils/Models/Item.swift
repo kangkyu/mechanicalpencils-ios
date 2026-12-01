@@ -10,12 +10,11 @@ struct Item: Codable, Identifiable, Hashable {
     let title: String
     let maker: String?
     let modelNumber: String?
-    let influencers: [String]?
     let imageUrl: String?
     let owned: Bool?
 
     enum CodingKeys: String, CodingKey {
-        case id, title, maker, influencers, owned
+        case id, title, maker, owned
         case modelNumber = "model_number"
         case imageUrl = "image_url"
     }
@@ -35,7 +34,6 @@ struct ItemDetail: Codable, Identifiable {
     let officialUrl: String?
     let jetpensUrl: String?
     let blickUrl: String?
-    let influencers: [ItemInfluencer]
     let imageUrl: String?
     let thumbnailUrl: String?
     let owned: Bool
@@ -47,7 +45,7 @@ struct ItemDetail: Codable, Identifiable {
     let updatedAt: String?
 
     enum CodingKeys: String, CodingKey {
-        case id, title, description, maker, owned, proofs, category, size, color, influencers
+        case id, title, description, maker, owned, proofs, category, size, color
         case modelNumber = "model_number"
         case limitedEdition = "limited_edition"
         case amazonUrl = "amazon_url"
@@ -62,13 +60,6 @@ struct ItemDetail: Codable, Identifiable {
         case createdAt = "created_at"
         case updatedAt = "updated_at"
     }
-}
-
-struct ItemInfluencer: Codable, Identifiable {
-    let id: Int
-    let name: String
-    let platform: String?
-    let handle: String?
 }
 
 struct ItemProof: Codable, Identifiable, Hashable {
