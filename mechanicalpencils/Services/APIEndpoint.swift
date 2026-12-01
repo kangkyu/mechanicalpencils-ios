@@ -19,8 +19,6 @@ enum APIEndpoint {
     case itemGroups
     case itemGroup(id: Int)
     case userProfile(id: Int)
-    case influencers
-    case influencer(id: Int)
 
     var path: String {
         switch self {
@@ -50,10 +48,6 @@ enum APIEndpoint {
             return "/api/v1/item_groups/\(id)"
         case .userProfile(let id):
             return "/api/v1/users/\(id)"
-        case .influencers:
-            return "/api/v1/influencers"
-        case .influencer(let id):
-            return "/api/v1/influencers/\(id)"
         }
     }
 

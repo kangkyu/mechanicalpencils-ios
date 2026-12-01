@@ -116,16 +116,6 @@ class APIClient {
         try await request(.itemGroup(id: id))
     }
 
-    // MARK: - Influencers
-
-    func fetchInfluencers() async throws -> InfluencersResponse {
-        try await request(.influencers)
-    }
-
-    func fetchInfluencer(id: Int) async throws -> InfluencerResponse {
-        try await request(.influencer(id: id))
-    }
-
     // MARK: - Users
 
     func fetchUserProfile(id: Int) async throws -> UserProfileResponse {
